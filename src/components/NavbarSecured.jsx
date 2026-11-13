@@ -19,6 +19,8 @@ export default function NavbarSecured() {
   const [currentUser, setCurrentUser] = useState(null);
   const [isSticky, setIsSticky] = useState(false);
   const [activeMobileGroup, setActiveMobileGroup] = useState(null);
+  // Ajoutez cette ligne :
+  const [isAgencyModalOpen, setIsAgencyModalOpen] = useState(false);
 
   // Écouteur de défilement pour l'effet Sticky chirurgical
   useEffect(() => {
@@ -32,6 +34,8 @@ export default function NavbarSecured() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  
 
   // Synchronisation de l'état d'authentification
   useEffect(() => {
@@ -69,6 +73,42 @@ export default function NavbarSecured() {
   const toggleMobileGroup = (groupLabel) => {
     setActiveMobileGroup((prev) => (prev === groupLabel ? null : groupLabel));
   };
+
+  // 1. À ajouter en haut de votre composant avec vos autres useState :
+// const [isAgencyModalOpen, setIsAgencyModalOpen] = useState(false);
+
+// 2. Liste des liens de l'agence (facile à maintenir)
+const agencyLinks = [
+  {
+    code: '01_TEAM',
+    label: 'Notre équipe',
+    desc: 'Ingénieurs seniors, architectes & consultants',
+    href: '/agence/equipe', // ou URL externe https://...
+    isExternal: false,
+  },
+  {
+    code: '02_WORK',
+    label: 'Nos Réalisations',
+    desc: 'Études de cas, architectures & ROI clients',
+    href: '/agence/realisations',
+    isExternal: false,
+  },
+  {
+    code: '03_OFFERS',
+    label: 'Nos offres',
+    desc: 'Développement clé en main, audit & régie',
+    href: '/agence/offres',
+    isExternal: false,
+  },
+  {
+    code: '04_PORTAL',
+    label: "Voir l'agence",
+    desc: 'Accéder au portail principal de l’agence',
+    href: 'https://votre-agence.com', // Exemple lien externe
+    isExternal: true,
+  },
+];
+
 
   const navGroups = [
     {
@@ -184,9 +224,22 @@ export default function NavbarSecured() {
         ))}
       </div>
 
-      {/* --- ACTIONS DROITE (burger à droite du logo sur mobile) --- */}
-      <div className="flex items-center gap-3 shrink-0">
-        {/* Auth desktop désactivé pour l'instant
+     {/* --- ACTIONS DROITE (burger à droite du logo sur mobile) --- */}
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        
+        {/* NOUVEAU BOUTON : ACCÈS AGENCE (Visible Desktop & Mobile) */}
+        <button
+          type="button"
+          onClick={() => setIsAgencyModalOpen(true)}
+          className="flex items-center gap-2 px-3 sm:px-4 h-10 md:h-auto md:py-2.5 border border-[#FF6B35]/50 bg-[#FF6B35]/10 text-[#FF6B35] hover:bg-[#FF6B35] hover:text-white font-mono text-[10px] font-bold uppercase tracking-widest transition-all duration-300 rounded-none"
+          aria-label="Découvrir l'agence"
+        >
+          <span className="w-1.5 h-1.5 bg-current animate-pulse" />
+          <span className="hidden sm:inline">[ L'AGENCE ]</span>
+          <span className="sm:hidden">AGENCE</span>
+        </button>
+
+        {/* Auth desktop */}
         <div className="hidden md:flex items-center">
           {isAuthenticated ? (
             <div className="flex items-center gap-3">
@@ -216,8 +269,8 @@ export default function NavbarSecured() {
             </button>
           )}
         </div>
-        */}
 
+        {/* Bouton Burger Mobile */}
         <button
           type="button"
           className="md:hidden w-10 h-10 border border-white/20 bg-white/5 flex items-center justify-center text-white hover:border-[#FF6B35] transition-all duration-300 rounded-none"
@@ -230,118 +283,237 @@ export default function NavbarSecured() {
     </div>
   </div>
 
-      {/* --- MENU MOBILE CONSOLE LAYER (STYLE BLUEPRINT) --- */}
+            {/* --- MENU MOBILE CONSOLE LAYER (STYLE BLUEPRINT - TIROIR LATÉRAL) --- */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, x: '100%' }} 
-            animate={{ opacity: 1, x: 0 }} 
-            exit={{ opacity: 0, x: '100%' }} 
-            transition={{ type: 'tween', duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 h-screen w-full md:hidden z-[100] flex flex-col bg-[#0A1622]" 
-          >
-            {/* Header Mobile Menu - Console Log */}
-            <div className="flex justify-between items-center px-6 h-20 border-b border-white/10 shrink-0 bg-[#0E243A]">
-              <div className="flex items-center gap-3">
-                <span className="w-2 h-2 bg-[#FF6B35] animate-pulse rounded-none" />
-                <span className="font-mono text-[10px] font-black tracking-[0.3em] text-white">SYS_COMMAND: NAVIGATION</span>
+          <>
+            {/* Fond sombre cliquable sur la partie gauche de l'écran */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 bg-black/70 backdrop-blur-sm md:hidden z-[90]"
+            />
+
+            {/* Panneau latéral à largeur réduite */}
+            <motion.div 
+              initial={{ opacity: 0, x: '100%' }} 
+              animate={{ opacity: 1, x: 0 }} 
+              exit={{ opacity: 0, x: '100%' }} 
+              transition={{ type: 'tween', duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed top-0 right-0 h-screen w-[82%] max-w-[340px] md:hidden z-[100] flex flex-col bg-[#0A1622] border-l border-white/15 shadow-2xl" 
+            >
+              {/* Header Mobile Menu - Console Log */}
+              <div className="flex justify-between items-center px-5 h-20 border-b border-white/10 shrink-0 bg-[#0E243A]">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-2 h-2 bg-[#FF6B35] animate-pulse rounded-none" />
+                  <span className="font-mono text-[9px] font-black tracking-[0.2em] text-white">SYS_CMD: NAV</span>
+                </div>
+                <button 
+                  type="button"
+                  onClick={() => setIsOpen(false)} 
+                  className="w-9 h-9 border border-white/10 flex items-center justify-center text-white hover:bg-[#FF6B35] transition-all rounded-none"
+                  aria-label="Fermer le menu"
+                >
+                  <FaTimes />
+                </button>
               </div>
-              <button 
-                type="button"
-                onClick={() => setIsOpen(false)} 
-                className="w-10 h-10 border border-white/10 flex items-center justify-center text-white hover:bg-[#FF6B35] transition-all rounded-none"
-              >
-                <FaTimes />
-              </button>
-            </div>
 
-            {/* Corps du menu mobile - Liste d'exécution */}
-            <div className="flex-grow overflow-y-auto px-6 py-10 space-y-8">
-              {navGroups.map((group, idx) => {
-                const isGroupActive = activeMobileGroup === group.label;
-                return (
-                  <div key={group.label} className="space-y-4">
+              {/* Corps du menu mobile - Liste d'exécution */}
+              <div className="flex-grow overflow-y-auto px-5 py-8 space-y-6">
+                {navGroups.map((group, idx) => {
+                  const isGroupActive = activeMobileGroup === group.label;
+                  return (
+                    <div key={group.label} className="space-y-3">
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileGroup(group.label)}
+                        className="flex w-full items-center justify-between text-left border-b border-white/5 pb-2"
+                      >
+                        <h4 className="font-mono text-[10px] font-black text-slate-500 uppercase tracking-[0.25em]">
+                          {idx + 1}.0_{group.label.replace(/\s+/g, '_')}
+                        </h4>
+                        <span className={`text-[#FF6B35] transition-transform duration-300 ${isGroupActive ? 'rotate-180' : ''}`}>
+                          <FaChevronDown size={10} />
+                        </span>
+                      </button>
+
+                      <AnimatePresence>
+                        {isGroupActive && (
+                          <motion.div 
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            className="grid grid-cols-1 gap-2.5 overflow-hidden"
+                          >
+                            {group.items.map((item) => (
+                              <Link
+                                key={item.href}
+                                to={item.href}
+                                onClick={(e) => handleNavClick(item.href, e)}
+                                className="flex items-center justify-between border border-white/5 bg-white/[0.02] p-3.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 hover:border-[#FF6B35]/40 hover:text-white rounded-none transition-all"
+                              >
+                                <div className="flex items-center gap-3">
+                                  <span className="text-[#FF6B35]">&gt;</span>
+                                  <span>{item.label}</span>
+                                </div>
+                                <span className="text-[8px] text-slate-600">[LINK]</span>
+                              </Link>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+
+                {/* Pied de Menu - Actions Systèmes */}
+                <div className="pt-8 border-t border-white/10 space-y-3">
+                  {isAuthenticated ? (
+                    <div className="space-y-2.5">
+                      <button
+                        type="button"
+                        onClick={() => handleNavClick('/dashboard')}
+                        className="w-full flex items-center justify-center gap-2.5 p-4 border border-[#FF6B35]/30 bg-[#FF6B35]/5 font-mono text-[10px] font-black uppercase text-[#FF6B35] tracking-[0.15em] rounded-none shadow-lg"
+                      >
+                        <FaTachometerAlt /> EXEC_CONSOLE_ACCESS
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="w-full flex items-center justify-center gap-2.5 p-4 border border-white/10 bg-white/5 font-mono text-[10px] font-bold uppercase text-red-500 tracking-[0.15em] rounded-none"
+                      >
+                        <FaSignOutAlt /> TERMINATE_SESSION
+                      </button>
+                    </div>
+                  ) : (
                     <button
                       type="button"
-                      onClick={() => toggleMobileGroup(group.label)}
-                      className="flex w-full items-center justify-between text-left border-b border-white/5 pb-2"
+                      onClick={() => handleNavClick('/login')}
+                      className="w-full flex items-center justify-center gap-3 p-4 bg-white text-black font-black uppercase text-[10px] tracking-[0.2em] rounded-none shadow-2xl hover:bg-[#FF6B35] hover:text-white transition-all"
                     >
-                      <h4 className="font-mono text-[11px] font-black text-slate-500 uppercase tracking-[0.4em]">
-                        {idx + 1}.0_{group.label.replace(/\s+/g, '_')}
-                      </h4>
-                      <span className={`text-[#FF6B35] transition-transform duration-300 ${isGroupActive ? 'rotate-180' : ''}`}>
-                        <FaChevronDown size={10} />
-                      </span>
+                      <FaSignInAlt /> MOUNT_USER_SPACE
                     </button>
-
-                    <AnimatePresence>
-                      {isGroupActive && (
-                        <motion.div 
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          className="grid grid-cols-1 gap-3 overflow-hidden"
-                        >
-                          {group.items.map((item) => (
-                            <Link
-                              key={item.href}
-                              to={item.href}
-                              onClick={(e) => handleNavClick(item.href, e)}
-                              className="flex items-center justify-between border border-white/5 bg-white/[0.02] p-4 text-[11px] font-mono font-bold uppercase tracking-widest text-slate-300 hover:border-[#FF6B35]/40 hover:text-white rounded-none transition-all"
-                            >
-                              <div className="flex items-center gap-4">
-                                <span className="text-[#FF6B35]">&gt;</span>
-                                <span>{item.label}</span>
-                              </div>
-                              <span className="text-[9px] text-slate-600">[LINK]</span>
-                            </Link>
-                          ))}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-
-              {/* Pied de Menu - Actions Systèmes (MOUNT_USER_SPACE désactivé)
-              <div className="pt-10 border-t border-white/10 space-y-4">
-                {isAuthenticated ? (
-                  <div className="space-y-3">
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('/dashboard')}
-                      className="w-full flex items-center justify-center gap-3 p-5 border border-[#FF6B35]/30 bg-[#FF6B35]/5 font-mono text-[11px] font-black uppercase text-[#FF6B35] tracking-[0.2em] rounded-none shadow-lg"
-                    >
-                      <FaTachometerAlt /> EXEC_CONSOLE_ACCESS
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="w-full flex items-center justify-center gap-3 p-5 border border-white/10 bg-white/5 font-mono text-[11px] font-bold uppercase text-red-500 tracking-[0.2em] rounded-none"
-                    >
-                      <FaSignOutAlt /> TERMINATE_SESSION
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick('/login')}
-                    className="w-full flex items-center justify-center gap-4 p-5 bg-white text-black font-black uppercase text-[11px] tracking-[0.3em] rounded-none shadow-2xl hover:bg-[#FF6B35] hover:text-white transition-all"
-                  >
-                    <FaSignInAlt /> MOUNT_USER_SPACE
-                  </button>
-                )}
+                  )}
+                </div>
               </div>
-              */}
-            </div>
 
-            {/* Terminal Footer Info */}
-            <div className="p-6 bg-black/40 text-center">
-               <p className="font-mono text-[8px] text-slate-600 tracking-[0.4em] uppercase">
-                 IrBT v2.4.0 // Connection: Secured_TLS_1.3
-               </p>
-            </div>
-          </motion.div>
+              {/* Terminal Footer Info */}
+              <div className="p-4 bg-black/40 text-center border-t border-white/5">
+                <p className="font-mono text-[8px] text-slate-600 tracking-[0.25em] uppercase">
+                  IrBT v2.4.0 // TLS_1.3
+                </p>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+            {/* --- NOUVELLE MODALE AGENCE (RESPONSIVE DESKTOP & MOBILE) --- */}
+      <AnimatePresence>
+        {isAgencyModalOpen && (
+          <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-6">
+            {/* Backdrop sombre avec flou */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsAgencyModalOpen(false)}
+              className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            />
+
+            {/* Contenu de la modale */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.2 }}
+              className="relative w-full max-w-2xl bg-[#0A1622] border border-white/15 shadow-2xl z-10 overflow-hidden"
+            >
+              {/* Header de la modale */}
+              <div className="flex items-center justify-between px-6 py-4 bg-[#0E243A] border-b border-white/10">
+                <div className="flex items-center gap-3">
+                  <span className="w-2 h-2 bg-[#FF6B35] animate-pulse" />
+                  <span className="font-mono text-[10px] sm:text-xs font-black tracking-[0.25em] text-white uppercase">
+                    SYS_REDIRECT // PORTAIL_AGENCE
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsAgencyModalOpen(false)}
+                  className="w-8 h-8 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#FF6B35] hover:border-[#FF6B35] transition-colors"
+                  aria-label="Fermer la fenêtre"
+                >
+                  <FaTimes />
+                </button>
+              </div>
+
+              {/* Corps de la modale - Grille des liens */}
+              <div className="p-6 sm:p-8 space-y-6">
+                <p className="font-mono text-xs text-slate-400">
+                  &gt; Sélectionnez un module de redirection vers les services de l'agence :
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {agencyLinks.map((item) => {
+                    const CardContent = (
+                      <div className="group h-full flex flex-col justify-between p-5 border border-white/10 bg-white/[0.02] hover:bg-[#0E243A]/60 hover:border-[#FF6B35] transition-all duration-300">
+                        <div>
+                          <div className="flex items-center justify-between mb-3">
+                            <span className="font-mono text-[10px] font-bold text-[#FF6B35] tracking-widest">
+                              [{item.code}]
+                            </span>
+                            <span className="font-mono text-[10px] text-slate-500 group-hover:text-white group-hover:translate-x-1 transition-all">
+                              {item.isExternal ? 'EXT ↗' : 'EXEC →'}
+                            </span>
+                          </div>
+                          <h3 className="font-bold text-white text-sm uppercase tracking-wider mb-1.5 group-hover:text-[#FF6B35] transition-colors">
+                            {item.label}
+                          </h3>
+                          <p className="text-xs text-slate-400 leading-relaxed">
+                            {item.desc}
+                          </p>
+                        </div>
+                      </div>
+                    );
+
+                    return item.isExternal ? (
+                      <a
+                        key={item.code}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setIsAgencyModalOpen(false)}
+                        className="block focus:outline-none"
+                      >
+                        {CardContent}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.code}
+                        to={item.href}
+                        onClick={(e) => {
+                          setIsAgencyModalOpen(false);
+                          if (handleNavClick) handleNavClick(item.href, e);
+                        }}
+                        className="block focus:outline-none"
+                      >
+                        {CardContent}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Footer de la modale */}
+              <div className="px-6 py-3 bg-black/40 border-t border-white/5 flex justify-between items-center font-mono text-[9px] text-slate-500 uppercase tracking-widest">
+                <span>STATUS: READY</span>
+                <span>ESC POUR FERMER</span>
+              </div>
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </nav>

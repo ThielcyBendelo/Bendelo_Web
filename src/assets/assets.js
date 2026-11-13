@@ -181,9 +181,9 @@ export const projects = [
     ],
   },
   {
-    titre: 'Application Todo',
+    titre: 'Plateforme digitale',
     description:
-      'Gestion de tâches avec React et localStorage pour une productivité optimale.',
+      'Idéation, architecture et développement d’une plateforme d’écosystème numérique d’assurance dédiée à la diaspora de la république démocratique du Congo (RDC). La solution permet aux diasporas de souscrire et payer directement depuis l’étranger des assurances santé, auto, voyage et scolaire pour leurs proches en RDC.',
     image: projet2,
     lienDemo: 'https://github.com/ThielcyBendelo',
     lienGithub: 'https://github.com/ThielcyBendelo',
