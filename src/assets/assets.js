@@ -5,6 +5,16 @@ export const projet3 = '/images/projet3.jpg';
 export const projet4 = '/images/projet4.jpg';
 export const projet5 = '/images/projet5.webp';
 export const projet6 = '/images/projet6.jpg';
+
+export const projets1 = '/images/projets8.jpeg';
+export const projets5 = '/images/projets1.jpeg';
+export const projets4 = '/images/projets3.jpeg';
+export const projets3 = '/images/projets4.jpeg';
+export const projets6 = '/images/projets5.jpeg';
+export const projets2 = '/images/projets6.jpeg';
+export const projets8 = '/images/projets2.jpeg';
+export const projets7 = '/images/projets7.jpeg';
+
 export const predictiveMaintenance = '/images/predictive-maintenance.png';
 export const profileImage = '/images/profile.jpg';
 export const profile1Image = '/images/irbendelo1.jpeg';
@@ -165,188 +175,240 @@ export const experiences = [
 ];
 
 
+// Pensez à vérifier vos imports d'images en haut du fichier :
+// import legacyImg from '../assets/legacy.png';
+// import wavesImg from '../assets/waves.png';
+// etc.
+
 export const projects = [
   {
-    titre: 'Portfolio React',
-    description: 'Site personnel pour présenter mes projets et compétences.',
-    image: projet1,
-    lienDemo: 'https://github.com/ThielcyBendelo',
+    titre: 'Écosystème Numérique d’Assurance (Diaspora RDC)',
+    description:
+      'Architecture et développement d’une plateforme InsurTech permettant à la diaspora congolaise de souscrire et payer en ligne des assurances (santé, auto, voyage, scolaire) pour leurs proches et employés en RDC.',
+    image: projets1, // Remplacez par votre import d'image dédié
+    categorie: "web",
+    lienDemo: 'https://https://esnas-drc.vercel.app',
     lienGithub: 'https://github.com/ThielcyBendelo',
-    technologies: ['React', 'Tailwind', 'JavaScript'],
+    technologies: ['React', 'Python', 'Express', 'MySQL', 'SQL Server', 'Tailwind CSS, Framer Motion'],
     fonctionnalites: [
-      'Design responsive et moderne',
-      'Animations fluides avec Framer Motion',
-      'Navigation intuitive',
-      'Optimisé pour les performances',
+      'Architecture microservices robuste (Frontend & Backend découplés)',
+      'Gestion sécurisée des transactions et paiements internationaux',
+      'Génération et envoi automatisé des attestations QR Code via WhatsApp',
+      'Gestion des utilisateurs, bénéficiaires et polices d’assurance',
+      'Espace support client intégré et interface 100 % responsive',
     ],
   },
   {
-    titre: 'Plateforme digitale',
+    titre: 'Centre Hospitalier BOMPIKILIKI',
     description:
-      'Idéation, architecture et développement d’une plateforme d’écosystème numérique d’assurance dédiée à la diaspora de la république démocratique du Congo (RDC). La solution permet aux diasporas de souscrire et payer directement depuis l’étranger des assurances santé, auto, voyage et scolaire pour leurs proches en RDC.',
-    image: projet2,
+      'Conception d’une plateforme web médicale complète alliant vitrine institutionnelle, prise de rendez-vous automatisée et portail sécurisé de gestion des dossiers patients.',
+    image: projets2, // Remplacez par votre import d'image dédié
+     categorie: "web",
     lienDemo: 'https://github.com/ThielcyBendelo',
     lienGithub: 'https://github.com/ThielcyBendelo',
-    technologies: ['React', 'LocalStorage', 'JavaScript'],
+    technologies: ['React', 'Express', 'MongoDB', 'JavaScript', 'Tailwind CSS, Framer Motion'],
     fonctionnalites: [
-      'Ajout et suppression de tâches',
-      'Marquage comme terminé',
-      'Sauvegarde locale',
-      'Interface utilisateur intuitive',
+      'Système de gestion des dossiers médicaux et suivi des patients',
+      'Gestion des rôles et des accès utilisateurs sécurisés',
+      'Demande de devis médicaux et prise de consultation via WhatsApp',
+      'Présentation interactive des services et du corps médical',
+      'Interface 100 % responsive',
     ],
   },
   {
-    titre: 'E-commerce Platform',
+    titre: 'LEGACY ARCHITECTS & Co',
     description:
-      'Plateforme de commerce électronique moderne et responsive avec gestion complète des produits.',
-    image: projet3,
-    lienDemo: 'https://github.com/ThielcyBendelo',
+      'Site vitrine haute performance et portfolio interactif conçu pour un architecte principal, entrepreneur et associé d’un cabinet d’architecture.',
+    image: projets3, // Remplacez par votre import d'image dédié
+     categorie: "web",
+    lienDemo: 'https://ibramus-arch.vercel.app/',
     lienGithub: 'https://github.com/ThielcyBendelo',
-    technologies: ['React', 'Node.js', 'MongoDB'],
+    technologies: ['React', 'JavaScript', 'Tailwind CSS', 'Framer Motion'],
     fonctionnalites: [
-      'Catalogue de produits dynamique',
-      "Panier d'achat interactif",
-      'Gestion des commandes',
-      'Système de paiement sécurisé',
+      'Portfolio architectural animé avec galeries haute définition',
+      'Module d’estimation et d’envoi de demande de devis en ligne',
+      'Prise de rendez-vous et consultation directe via WhatsApp',
+      'Interface sur-mesure reflétant l’identité visuelle du cabinet',
+      'Espace support client intégré et interface 100 % responsive',
+      'Interface 100 % responsive',
     ],
   },
   {
-    titre: 'Digital Transformation',
+    titre: 'WAVES CONNECTIONS SARLU',
     description:
-      'Solution de transformation numérique pour entreprises avec intelligence artificielle intégrée.',
-    image: projet4,
-    lienDemo: 'https://github.com/ThielcyBendelo',
+      'Plateforme corporate moderne développée pour une société multi-sectorielle, mettant en valeur ses différents pôles d’activités avec une navigation fluide.',
+    image: projets4, // Remplacez par votre import d'image dédié
+     categorie: "web",
+    lienDemo: 'https://wave-connections.vercel.app',
     lienGithub: 'https://github.com/ThielcyBendelo',
-    technologies: ['React', 'Cloud', 'AI'],
+    technologies: ['React', 'JavaScript', 'Tailwind CSS', 'Framer Motion'],
     fonctionnalites: [
-      'Analyse de données avancée',
-      'Tableaux de bord interactifs',
-      'Intégration cloud native',
-      'Intelligence artificielle',
+      'Transitions de pages fluides et animations interactives avancées',
+      'Portfolio dynamique des réalisations multi-sectorielles',
+      'Génération de devis et demande de consultation via WhatsApp',
+      'Architecture front-end optimisée pour le référencement (SEO)',
+      'Espace support client intégré et interface 100 % responsive',
+      'Interface 100 % responsive',
     ],
   },
   {
-    titre: 'Système de Maintenance',
+    titre: 'Cabinet Maître REBECCA KULUFIO (Barreau de Gombe)',
     description:
-      'Application de gestion de maintenance préventive avec IoT et surveillance en temps réel.',
-    image: predictiveMaintenance,
-    lienDemo: 'https://github.com/ThielcyBendelo',
+      'Site professionnel et sobre conçu pour une avocate au Barreau de la Gombe, facilitant la présentation de ses domaines d’expertise et la prise de contact client.',
+    image: projets5, // Remplacez par votre import d'image dédié
+     categorie: "web",
+    lienDemo: 'https://rebkul-web.vercel.app',
     lienGithub: 'https://github.com/ThielcyBendelo',
-    technologies: ['React', 'Python', 'IoT'],
+    technologies: ['React', 'JavaScript', 'Tailwind CSS, Framer Motion'],
     fonctionnalites: [
-      'Surveillance IoT en temps réel',
-      'Maintenance prédictive',
-      'Alertes automatiques',
-      'Rapports détaillés',
+      'Prise de rendez-vous et demande de consultation juridique via WhatsApp',
+      'Demande de devis et d’accompagnement juridique structurée',
+      'Présentation claire des domaines d’intervention et dossiers',
+      'Design institutionnel responsive inspirant confiance et rigueur',
+      'Interface 100 % responsive',
     ],
   },
   {
-    titre: 'Formation Tech',
+    titre: 'MUAMOKEL AGENCY',
     description:
-      "Plateforme d'apprentissage en ligne pour développeurs avec cours interactifs et certifications.",
-    image: projet6,
-    lienDemo: 'https://github.com/monportfolio',
-    lienGithub: 'https://github.com/monportfolio',
-    technologies: ['React', 'Express', 'MongoDB'],
+      'Site vitrine d’agence de développement informatique et de relations publiques, conçu pour convertir les prospects et valoriser l’expertise technique de l’équipe.',
+    image: projets6, // Remplacez par votre import d'image dédié
+     categorie: "web",
+    lienDemo: 'https://louiscar-web.vercel.app',
+    lienGithub: 'https://github.com/ThielcyBendelo',
+    technologies: ['React', 'Express', 'MongoDB', 'Tailwind CSS, Framer Motion'],
     fonctionnalites: [
-      'Cours interactifs et vidéos',
-      'Système de progression',
-      'Certifications en ligne',
-      "Communauté d'apprentissage",
+      'Catalogue de réalisations techniques et études de cas',
+      'Tunnel de demande de devis et consultation directe via WhatsApp',
+      'Architecture moderne pensée pour la génération de leads B2B',
+      'Déploiement continu et haute disponibilité sur Vercel',
+      'Interface 100 % responsive',
+    ],
+  },
+    {
+    titre: 'MUAMOKEL-AGENCY (Plateforme & Vitrine Agence)',
+    description:
+      'Conception et développement d’une plateforme web complète pour une agence de développement informatique, combinant une vitrine commerciale haute conversion et un espace de pilotage opérationnel.',
+    image: projets7, // Pensez à remplacer par la variable d'image dédiée à MUAMOKEL-AGENCY
+     categorie: "web",
+    lienDemo: 'https://agency-mumokel.vercel.app',
+    lienGithub: 'https://github.com/ThielcyBendelo',
+    technologies: ['React', 'Express', 'Python', 'MongoDB', 'SQL Server', 'Tailwind CSS, Framer Motion'],
+    fonctionnalites: [
+      'Gestion complète des utilisateurs, des comptes clients et des rôles',
+      'Module de suivi des commandes et génération automatisée de devis',
+      'Système de messagerie unifié avec notifications par Email et WhatsApp',
+      'Espace support client intégré et interface 100 % responsive',
+    ],
+  },
+  {
+    titre: 'Conseil en Assurances Collectives (Paris)',
+    description:
+      'Portail web dédié à un entrepreneur et chargé de gestion de comptes en assurances collectives basé à Paris, axé sur l’acquisition et le conseil aux entreprises.',
+    image: projets8, // Remplacez par votre import d'image dédié
+     categorie: "web",
+    lienDemo: 'https://jonathan-booto.vercel.app/',
+    lienGithub: 'https://github.com/ThielcyBendelo',
+    technologies: ['React', 'JavaScript', 'Tailwind CSS'],
+    fonctionnalites: [
+      'Demande de devis personnalisé en protection sociale et prévoyance',
+      'Prise de rendez-vous et consultation rapide via WhatsApp',
+      'Présentation structurée des solutions dédiées aux entreprises',
+      'Interface ergonomique adaptée aux décideurs RH et dirigeants',
     ],
   },
 
   // AJOUT DANS ASSETS.JS - CATÉGORIE IMPACT
-  {
-    titre: "Renaissance Africaine",
-    description: "Série d'ateliers d'éveil de conscience pour libérer le potentiel créatif des jeunes talents du continent.",
-    image: impact1, // Remplacez par vos images réelles
-    categorie: "impactation",
-    lienDemo: "#",
-    lienGithub: "#",
-    technologies: ["Coaching", "Leadership", "Mindset"],
-    fonctionnalites: [
-      'Transformation des schémas mentaux',
-      'Ateliers de vision stratégique',
-      'Conférences inspirantes',
-      'Réseautage de haute conscience'
-    ],
-  },
-  {
-    titre: "L'Éveil du Lion",
-    description: "Ouvrage phare traitant de la décolonisation mentale et de la réappropriation du destin africain.",
-    image: impact2,
-    categorie: "impact",
-    lienDemo: "#",
-    lienGithub: "#",
-    technologies: ["Écriture", "Philosophie", "Éducation"],
-    fonctionnalites: [
-      'Analyse des barrières psychologiques',
-      'Méthodes de libération intérieure',
-      'Guide pratique du succès conscient',
-      'Témoignages de transformation'
-    ],
-  },
-  {
-    titre: "Génération Impact",
-    description: "Programme de mentorat hybride alliant expertise technologique et force de caractère pour entrepreneurs.",
-    image: impact3,
-    categorie: "impactation",
-    lienDemo: "#",
-    lienGithub: "#",
-    technologies: ["Mentorat", "Business", "Éthique"],
-    fonctionnalites: [
-      'Accompagnement personnalisé',
-      'Masterclass en ligne',
-      'Suivi de projets communautaires',
-      'Développement du leadership éthique'
-    ],
-  },
-  {
-    titre: "Codes de Conscience",
-    description: "Podcast et série de contenus digitaux décryptant les lois du succès pour la jeunesse 2.0.",
-    image: impact4,
-    categorie: "impactation",
-    lienDemo: "#",
-    lienGithub: "#",
-    technologies: ["Média", "Digital Storytelling", "Impact"],
-    fonctionnalites: [
-      'Interviews d’experts africains',
-      'Épisodes sur la psychologie du succès',
-      'Diffusion multi-plateforme',
-      'Interaction communautaire'
-    ],
-  },
-  {
-    titre: "Le Code de l'Avenir",
-    description: "Livre explorant comment la technologie et la spiritualité peuvent cohabiter pour l'essor de l'Afrique.",
-    image: impact5,
-    categorie: "impact",
-    lienDemo: "#",
-    lienGithub: "#",
-    technologies: ["Littérature Tech", "Prospective"],
-    fonctionnalites: [
-      'Vision de l’Afrique en 2050',
-      'Équilibre entre IA et humanité',
-      'Stratégies d’indépendance mentale',
-      'Manifeste pour une tech africaine'
-    ],
-  },
-  {
-    titre: "Sommet de l'Éveil",
-    description: "Organisation de rassemblements annuels pour connecter les leaders de demain autour des valeurs d'unité.",
-    image: impact6,
-    categorie: "impactation",
-    lienDemo: "#",
-    lienGithub: "#",
-    technologies: ["Événementiel", "Networking", "Stratégie"],
-    fonctionnalites: [
-      'Tables rondes thématiques',
-      'Partage de visions régionales',
-      'Concours d’innovation consciente',
-      'Célébration du génie africain'
-    ],
-  },
+  // {
+  //   titre: "Renaissance Africaine",
+  //   description: "Série d'ateliers d'éveil de conscience pour libérer le potentiel créatif des jeunes talents du continent.",
+  //   images: impact1, // Remplacez par vos images réelles
+  //   categorie: "impactation",
+  //   lienDemo: "#",
+  //   lienGithub: "#",
+  //   technologies: ["Coaching", "Leadership", "Mindset"],
+  //   fonctionnalites: [
+  //     'Transformation des schémas mentaux',
+  //     'Ateliers de vision stratégique',
+  //     'Conférences inspirantes',
+  //     'Réseautage de haute conscience'
+  //   ],
+  // },
+  // {
+  //   titre: "L'Éveil du Lion",
+  //   description: "Ouvrage phare traitant de la décolonisation mentale et de la réappropriation du destin africain.",
+  //   image: impact2,
+  //   categorie: "impact",
+  //   lienDemo: "#",
+  //   lienGithub: "#",
+  //   technologies: ["Écriture", "Philosophie", "Éducation"],
+  //   fonctionnalites: [
+  //     'Analyse des barrières psychologiques',
+  //     'Méthodes de libération intérieure',
+  //     'Guide pratique du succès conscient',
+  //     'Témoignages de transformation'
+  //   ],
+  // },
+  // {
+  //   titre: "Génération Impact",
+  //   description: "Programme de mentorat hybride alliant expertise technologique et force de caractère pour entrepreneurs.",
+  //   image: impact3,
+  //   categorie: "impactation",
+  //   lienDemo: "#",
+  //   lienGithub: "#",
+  //   technologies: ["Mentorat", "Business", "Éthique"],
+  //   fonctionnalites: [
+  //     'Accompagnement personnalisé',
+  //     'Masterclass en ligne',
+  //     'Suivi de projets communautaires',
+  //     'Développement du leadership éthique'
+  //   ],
+  // },
+  // {
+  //   titre: "Codes de Conscience",
+  //   description: "Podcast et série de contenus digitaux décryptant les lois du succès pour la jeunesse 2.0.",
+  //   image: impact4,
+  //   categorie: "impactation",
+  //   lienDemo: "#",
+  //   lienGithub: "#",
+  //   technologies: ["Média", "Digital Storytelling", "Impact"],
+  //   fonctionnalites: [
+  //     'Interviews d’experts africains',
+  //     'Épisodes sur la psychologie du succès',
+  //     'Diffusion multi-plateforme',
+  //     'Interaction communautaire'
+  //   ],
+  // },
+  // {
+  //   titre: "Le Code de l'Avenir",
+  //   description: "Livre explorant comment la technologie et la spiritualité peuvent cohabiter pour l'essor de l'Afrique.",
+  //   image: impact5,
+  //   categorie: "impact",
+  //   lienDemo: "#",
+  //   lienGithub: "#",
+  //   technologies: ["Littérature Tech", "Prospective"],
+  //   fonctionnalites: [
+  //     'Vision de l’Afrique en 2050',
+  //     'Équilibre entre IA et humanité',
+  //     'Stratégies d’indépendance mentale',
+  //     'Manifeste pour une tech africaine'
+  //   ],
+  // },
+  // {
+  //   titre: "Sommet de l'Éveil",
+  //   description: "Organisation de rassemblements annuels pour connecter les leaders de demain autour des valeurs d'unité.",
+  //   image: impact6,
+  //   categorie: "impactation",
+  //   lienDemo: "#",
+  //   lienGithub: "#",
+  //   technologies: ["Événementiel", "Networking", "Stratégie"],
+  //   fonctionnalites: [
+  //     'Tables rondes thématiques',
+  //     'Partage de visions régionales',
+  //     'Concours d’innovation consciente',
+  //     'Célébration du génie africain'
+  //   ],
+  // },
 ];
 
 export const works = [

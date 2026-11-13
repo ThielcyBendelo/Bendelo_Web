@@ -38,15 +38,20 @@ export default function Services() {
 
   const categories = [
     { id: 'all', label: 'Tous', icon: <FaLayerGroup /> },
-    { id: 'tech', label: 'Ingénierie Tech', icon: <FaCogs /> },
-    { id: 'impact', label: 'Éveil & Impact', icon: <FaLightbulb /> }
+     { id: 'tech', label: 'Web', icon: <FaRocket /> },
+      { id: 'tech1', label: 'mobile', icon: <FaMobileAlt /> },
+    { id: 'tech2', label: 'Ingénierie Tech', icon: <FaCogs /> },
+      { id: 'tech3', label: 'Formation', icon: <FaGraduationCap /> },
+    
+    
+    // { id: 'impact', label: 'Éveil & Impact', icon: <FaLightbulb /> }
   ];
 
   const services = [
     {
       icon: <FaRocket />,
       title: 'Développement Web',
-      category: 'tech',
+      category: 'tech1',
       description: 'Sites web modernes, performants et responsives. De la landing page au site e-commerce complet.',
       price: '1200$',
       duration: '2-8 semaines',
@@ -58,7 +63,7 @@ export default function Services() {
     {
       icon: <FaMobileAlt />,
       title: 'Applications Mobiles',
-      category: 'tech',
+      category: 'tech2',
       description: 'Applications natives iOS/Android ou cross-platform avec React Native et Flutter.',
       price: '2500$',
       duration: '4-12 semaines',
@@ -79,30 +84,30 @@ export default function Services() {
       badge: 'Visuel',
       benefits: ['Wireframes & mockups', 'Système de design', 'Prototypage', 'Tests utilisateurs']
     },
-    {
-      icon: <FaLightbulb />,
-      title: "Éveil de Conscience",
-      category: 'impact',
-      description: "Coaching stratégique pour libérer le potentiel mental de la jeunesse africaine.",
-      price: 'Sur mesure',
-      duration: 'Sessions continues',
-      budgetRange: 'high',
-      timelineRange: 'long',
-      badge: 'Impact',
-      benefits: ['Mindset transformation', 'Leadership éthique', 'Clarté de vision', 'Impact social']
-    },
-    {
-      icon: <FaBook />,
-      title: "Impact Littéraire",
-      category: 'impact',
-      description: "Accompagnement à la rédaction et publication d'ouvrages transformateurs.",
-      price: 'Sur devis',
-      duration: '3-12 mois',
-      budgetRange: 'high',
-      timelineRange: 'long',
-      badge: 'Écriture',
-      benefits: ['Structure narrative', 'Édition digitale', 'Marketing d’auteur', 'Transmission']
-    },
+    // {
+    //   icon: <FaLightbulb />,
+    //   title: "Éveil de Conscience",
+    //   category: 'impact',
+    //   description: "Coaching stratégique pour libérer le potentiel mental de la jeunesse africaine.",
+    //   price: 'Sur mesure',
+    //   duration: 'Sessions continues',
+    //   budgetRange: 'high',
+    //   timelineRange: 'long',
+    //   badge: 'Impact',
+    //   benefits: ['Mindset transformation', 'Leadership éthique', 'Clarté de vision', 'Impact social']
+    // },
+    // {
+    //   icon: <FaBook />,
+    //   title: "Impact Littéraire",
+    //   category: 'impact',
+    //   description: "Accompagnement à la rédaction et publication d'ouvrages transformateurs.",
+    //   price: 'Sur devis',
+    //   duration: '3-12 mois',
+    //   budgetRange: 'high',
+    //   timelineRange: 'long',
+    //   badge: 'Écriture',
+    //   benefits: ['Structure narrative', 'Édition digitale', 'Marketing d’auteur', 'Transmission']
+    // },
     {
       icon: <FaShieldAlt />,
       title: 'Cybersécurité',
@@ -142,7 +147,7 @@ export default function Services() {
     {
       icon: <FaGraduationCap />,
       title: 'Formation & Accompagnement',
-      category: 'tech',
+      category: 'tech3',
       description: 'Formations personnalisées et accompagnement pour développer vos compétences techniques.',
       price: '500$',
       duration: 'Sessions flexibles',

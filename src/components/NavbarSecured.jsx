@@ -83,31 +83,32 @@ const agencyLinks = [
     code: '01_TEAM',
     label: 'Notre équipe',
     desc: 'Ingénieurs seniors, architectes & consultants',
-    href: '/agence/equipe', // ou URL externe https://...
-    isExternal: false,
+    href: 'https://agency-mumokel.vercel.app/team',
+    isExternal: true,
   },
   {
     code: '02_WORK',
     label: 'Nos Réalisations',
     desc: 'Études de cas, architectures & ROI clients',
-    href: '/agence/realisations',
-    isExternal: false,
+    href: 'https://agency-mumokel.vercel.app/projects',
+    isExternal: true,
   },
   {
     code: '03_OFFERS',
     label: 'Nos offres',
     desc: 'Développement clé en main, audit & régie',
-    href: '/agence/offres',
-    isExternal: false,
+    href: 'https://agency-mumokel.vercel.app/offers',
+    isExternal: true,
   },
   {
     code: '04_PORTAL',
     label: "Voir l'agence",
     desc: 'Accéder au portail principal de l’agence',
-    href: 'https://votre-agence.com', // Exemple lien externe
+    href: 'https://agency-mumokel.vercel.app',
     isExternal: true,
   },
 ];
+
 
 
   const navGroups = [
