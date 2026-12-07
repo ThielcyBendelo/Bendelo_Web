@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import NavbarSecured from '../components/NavbarSecured';
 import FAQSection from '../components/FAQSection';
 import GoogleAnalyticsTracker from '../components/Analytics';
+import { createPortal } from 'react-dom';
 import {
   FaCheck, FaCode, FaMobile, FaCloud, FaShieldAlt,
   FaRocket, FaCog, FaTimes, FaClock, FaUsers,
@@ -248,133 +249,143 @@ export default function OffersPage() {
       <GoogleAnalyticsTracker />
       <NavbarSecured />
 
-      <main className="pt-24 min-h-screen relative overflow-hidden bg-[#0A1622]">
-        <div
-          className="absolute inset-0 z-0 opacity-10 pointer-events-none"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px)',
-            backgroundSize: '45px 45px',
-            backgroundPosition: 'center top',
-          }}
-        />
+      <main className="pt-24 md:pt-24 min-h-screen relative overflow-hidden bg-[#0A1622]">
+  <div
+    className="absolute inset-0 z-0 opacity-10 pointer-events-none"
+    style={{
+      backgroundImage:
+        'linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px)',
+      backgroundSize: '45px 45px',
+      backgroundPosition: 'center top',
+    }}
+  />
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 w-full pb-16">
-          {/* Header */}
-          <div className="text-center mb-20 max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="inline-flex items-center gap-3 px-5 py-2 border border-[#FF6B35]/30 bg-[#FF6B35]/5 mb-8 rounded-none"
-            >
-              <span className="w-2 h-2 bg-[#FF6B35] animate-pulse rounded-none" />
-              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-[#FF6B35]">
-                // limited_opportunity_up_to_-25%
-              </span>
-            </motion.div>
+  <div className="max-w-6xl mx-auto px-0 md:px-6 relative z-10 w-full pb-12 md:pb-16">
+    {/* Header (Compact & Sécurisé sur mobile) */}
+    <div className="text-center px-5 md:px-0 mb-8 md:mb-10 max-w-3xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[#FF6B35]/30 bg-[#FF6B35]/5 mb-4 rounded-none"
+      >
+        <span className="w-1.5 h-1.5 bg-[#FF6B35] animate-pulse rounded-none" />
+        <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#FF6B35]">
+          // limited_opportunity_up_to_-25%
+        </span>
+      </motion.div>
 
-            <h1
-              className="text-4xl md:text-7xl font-black mb-8 tracking-tighter uppercase leading-none text-white"
-              style={{ fontFamily: "'Antonio', sans-serif" }}
-            >
-              PALIERS D&apos;<span className="text-[#FF6B35] italic">IMPACT</span>
-              <span className="text-[#FF6B35]">.</span>
-            </h1>
+      <h1
+        className="text-4xl sm:text-5xl md:text-6xl font-black mb-4 tracking-tighter uppercase leading-none text-white"
+        style={{ fontFamily: "'Antonio', sans-serif" }}
+      >
+        PALIERS D&apos;<span className="text-[#FF6B35] italic">IMPACT</span>
+        <span className="text-[#FF6B35]">.</span>
+      </h1>
 
-            <p className="text-lg md:text-xl text-slate-300 font-light leading-relaxed max-w-3xl mx-auto">
-              Sélectionnez le moteur de croissance adapté à votre échelle. Solutions{' '}
-              <span className="font-bold text-[#FF6B35] uppercase tracking-widest mx-1">End-to-End</span>{' '}
-              pour maximiser votre ROI digital.
-            </p>
+      <p className="text-sm sm:text-base md:text-lg text-slate-300 font-light leading-relaxed max-w-2xl mx-auto">
+        Sélectionnez le moteur de croissance adapté à votre échelle. Solutions{' '}
+        <span className="font-bold text-[#FF6B35] uppercase tracking-wider mx-1">End-to-End</span>{' '}
+        pour maximiser votre ROI digital.
+      </p>
 
-            <div className="flex justify-center items-center gap-4 pt-6">
-              <div className="h-px w-10 bg-white/10" />
-              <p className="text-[9px] font-mono font-bold uppercase tracking-[0.25em] text-slate-500">
-                STANDARD • PRO • ENTERPRISE
-              </p>
-              <div className="h-px w-10 bg-white/10" />
-            </div>
-          </div>
+      <div className="flex justify-center items-center gap-3 pt-4">
+        <div className="h-px w-8 bg-white/15" />
+        <p className="text-[9px] font-mono font-bold uppercase tracking-[0.25em] text-slate-500">
+          STANDARD • PRO • ENTERPRISE
+        </p>
+        <div className="h-px w-8 bg-white/15" />
+      </div>
+    </div>
 
-                {/* --- GRILLE DE COMPOSANTS RESPONSIVE --- */}
+               {/* --- GRILLE DE COMPOSANTS RESPONSIVE (OFFRES COLLÉES & PLEIN ÉCRAN MOBILE) --- */}
 <div className="relative w-full z-10">
-  {/* Offers grid adaptatif */}
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full mt-12 px-1 mb-24">
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 w-full mt-6 md:mt-8 px-0 mb-10 md:mb-14 border-t border-l-0 md:border-l border-white/10 bg-white/[0.02] backdrop-blur-xl shadow-2xl">
     {offers.map((offer) => (
       <motion.div
         key={offer.id}
-        whileHover={{ y: -8 }}
-        className={`group relative p-8 border transition-all duration-300 flex flex-col h-full rounded-none shadow-2xl w-full ${
-          offer.popular
-            ? 'bg-white/[0.04] border-[#FF6B35]/50 backdrop-blur-xl md:scale-[1.02] z-10'
-            : 'bg-white/[0.02] border-white/10 backdrop-blur-md hover:border-white/20'
+        whileHover={{ backgroundColor: offer.popular ? 'rgba(255, 107, 53, 0.07)' : 'rgba(255, 255, 255, 0.04)' }}
+        className={`group relative p-5 sm:p-6 border-b border-r-0 md:border-r border-white/10 transition-colors duration-300 flex flex-col h-full rounded-none w-full overflow-hidden ${
+          offer.popular ? 'bg-[#FF6B35]/[0.04]' : 'bg-transparent'
         }`}
       >
+        {/* Ligne d'accentuation supérieure pour l'offre populaire */}
         {offer.popular && (
-          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FF6B35] text-white px-5 py-1.5 rounded-none text-[9px] font-black uppercase tracking-widest shadow-xl whitespace-nowrap">
-            Plus Populaire
-          </div>
+          <>
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#FF6B35]" />
+            <div className="absolute top-0 right-0 bg-[#FF6B35] text-white px-3 py-1 rounded-none text-[8px] font-mono font-black uppercase tracking-widest">
+              Plus Populaire
+            </div>
+          </>
         )}
 
-        <div className="flex justify-between items-start mb-8">
-          <div className="text-2xl p-4 bg-white/5 border border-white/10 text-[#FF6B35] group-hover:scale-105 transition-transform rounded-none flex-shrink-0">
+        {/* En-tête : Icône & Tarification */}
+        <div className={`flex justify-between items-start mb-5 ${offer.popular ? 'pt-3' : ''}`}>
+          <div className="text-xl p-3 bg-white/5 border border-white/10 text-[#FF6B35] group-hover:scale-105 transition-transform rounded-none shrink-0">
             {offer.icon}
           </div>
-          <div className="text-right ml-4">
+          <div className="text-right ml-3">
             <span className="text-[10px] font-mono font-bold line-through text-slate-500 block">
               {offer.originalPrice}
             </span>
-            <span className="text-3xl font-black text-white whitespace-nowrap">{offer.price}</span>
-            <span className="block text-[9px] font-mono font-bold text-emerald-400 uppercase mt-1 tracking-widest whitespace-nowrap">
+            <span className="text-2xl sm:text-3xl font-black text-white whitespace-nowrap leading-none">
+              {offer.price}
+            </span>
+            <span className="block text-[9px] font-mono font-bold text-emerald-400 uppercase mt-1 tracking-wider whitespace-nowrap">
               &gt; Save {offer.savings}
             </span>
           </div>
         </div>
 
-        <div className="mb-6">
-          <h3 className="text-xl font-bold text-white mb-2 uppercase tracking-widest">
+        {/* Titre, Sous-titre & Délai */}
+        <div className="mb-4 pb-4 border-b border-white/5">
+          <h3 className="text-lg font-bold text-white mb-1 uppercase tracking-wider">
             {offer.title}
           </h3>
-          <p className="text-[10px] font-mono font-bold text-[#FF6B35] uppercase tracking-[0.2em]">
+          <p className="text-[9px] font-mono font-bold text-[#FF6B35] uppercase tracking-[0.2em]">
             // {offer.subtitle}
           </p>
-          <p className="mt-2 text-[10px] font-mono text-slate-500 uppercase tracking-wider flex items-center gap-2">
-            <FaClock className="text-[#FF6B35]" /> {offer.duration}
+          <p className="mt-1.5 text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+            <FaClock className="text-[#FF6B35] text-[10px]" /> {offer.duration}
           </p>
         </div>
 
-        <div className="space-y-3 mb-8 flex-grow">
+        {/* Liste des fonctionnalités incluses */}
+        <div className="space-y-2 mb-5 flex-grow">
           {offer.features.map((feat, i) => (
-            <div key={i} className="flex items-start gap-3 text-[11px] text-slate-300">
-              <FaChevronRight className="text-[#FF6B35] text-[10px] flex-shrink-0 mt-0.5" />
-              <span className="tracking-wide uppercase font-mono font-bold leading-tight">{feat.text}</span>
+            <div key={i} className="flex items-start gap-2.5 text-[10px] sm:text-[11px] text-slate-300">
+              <FaChevronRight className="text-[#FF6B35] text-[9px] shrink-0 mt-0.5" />
+              <span className="tracking-wide uppercase font-mono font-bold leading-snug">
+                {feat.text}
+              </span>
             </div>
           ))}
         </div>
 
-        <div className="mb-8 p-5 border border-white/5 bg-black/20 rounded-none">
-          <p className="text-[9px] font-mono font-bold uppercase mb-3 tracking-widest text-slate-500">
+        {/* Bloc Bonus & Avantages (Compact) */}
+        <div className="mb-5 p-3.5 border border-white/10 bg-black/25 rounded-none">
+          <p className="text-[9px] font-mono font-bold uppercase mb-2 tracking-widest text-slate-500">
             <span className="text-[#FF6B35]">&gt;_</span> BONUS_&amp;_AVANTAGES
           </p>
-          <div className="grid grid-cols-1 gap-2.5">
+          <div className="grid grid-cols-1 gap-1.5">
             {offer.benefits.map((benefit, i) => (
               <div
                 key={i}
-                className="flex items-start gap-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wide"
+                className="flex items-start gap-2 text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wide"
               >
-                <FaCheck className="shrink-0 text-[#FF6B35] text-[10px] mt-0.5" />
-                <span className="leading-tight">{benefit}</span>
+                <FaCheck className="shrink-0 text-[#FF6B35] text-[9px] mt-0.5" />
+                <span className="leading-snug">{benefit}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 mt-auto">
+        {/* Boutons d'action compacts */}
+        <div className="grid grid-cols-5 gap-2 mt-auto pt-3 border-t border-white/5">
           <button
             type="button"
             onClick={() => openOrderModal(offer)}
-            className={`sm:col-span-3 w-full py-4 rounded-none font-black uppercase text-[10px] tracking-[0.2em] transition-all active:scale-[0.98] ${
+            className={`col-span-3 w-full py-3 px-2 rounded-none font-black uppercase text-[10px] tracking-widest transition-colors cursor-pointer active:scale-[0.98] ${
               offer.popular
                 ? 'bg-[#FF6B35] text-white hover:bg-white hover:text-black'
                 : 'bg-white text-black hover:bg-[#FF6B35] hover:text-white'
@@ -388,9 +399,9 @@ export default function OffersPage() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="sm:col-span-2 w-full py-4 border border-[#25D366] text-[#25D366] font-mono font-bold uppercase text-[10px] tracking-widest hover:bg-[#25D366] hover:text-black transition-all flex items-center justify-center gap-2 rounded-none text-center"
+            className="col-span-2 w-full py-3 px-2 border border-[#25D366]/60 text-[#25D366] font-mono font-bold uppercase text-[10px] tracking-wider hover:bg-[#25D366] hover:text-black transition-colors flex items-center justify-center gap-1.5 rounded-none text-center"
           >
-            <FaWhatsapp /> Chat
+            <FaWhatsapp className="text-xs" /> Chat
           </a>
         </div>
       </motion.div>
@@ -403,6 +414,8 @@ export default function OffersPage() {
     
 
         {/* Order modal */}
+        {typeof document !== 'undefined' &&
+  createPortal(
         <AnimatePresence>
           {isModalOpen && selectedPackage && (
             <motion.div
@@ -631,7 +644,9 @@ export default function OffersPage() {
               </motion.div>
             </motion.div>
           )}
-        </AnimatePresence>
+        </AnimatePresence>,
+          document.body
+            )}
       </main>
     </>
   );

@@ -52,143 +52,150 @@ export default function Experience() {
   };
 
   return (
-    <section 
-      id="experience" 
-      className="py-24 px-6 relative overflow-hidden bg-[#0A1622] border-t border-white/5"
-    >
-      {/* --- MAILLAGE BLUEPRINT GÉOMÉTRIQUE EN ARRIÈRE-PLAN --- */}
-      <div 
-        className="absolute inset-0 z-0 opacity-10 pointer-events-none"
-        style={{ 
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px)`, 
-          backgroundSize: '45px 45px',
-          backgroundPosition: 'center top'
-        }} 
-      />
+   <section
+  id="experience"
+  className="pt-24 py-14 md:py-20 px-0 md:px-6 relative overflow-hidden bg-[#0A1622] border-t border-white/5"
+>
+  {/* --- MAILLAGE BLUEPRINT GÉOMÉTRIQUE EN ARRIÈRE-PLAN --- */}
+  <div
+    className="absolute inset-0 z-0 opacity-10 pointer-events-none"
+    style={{
+      backgroundImage: `linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px)`,
+      backgroundSize: '45px 45px',
+      backgroundPosition: 'center top'
+    }}
+  />
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        
-        {/* --- EN-TÊTE DE SECTION STYLE REGISTRE --- */}
-        <div className="text-center mb-24 max-w-4xl mx-auto">
-          <span className="text-[#FF6B35] font-mono font-bold uppercase tracking-[0.4em] text-[11px] mb-4 block">
-            // PARCOURS_&_LEADERSHIP
-          </span>
-          <h2 
-            className="text-4xl md:text-6xl font-black text-white mb-6 uppercase tracking-tight leading-none"
-            style={{ fontFamily: "'Antonio', sans-serif" }}
-          >
-            TRAJEC<span className="text-[#FF6B35] italic">TOIRE</span>
-          </h2>
-          <div className="max-w-2xl mx-auto">
-            <p className="text-lg md:text-xl text-slate-300 font-light leading-relaxed italic">
-              "Bâtir des systèmes technologiques robustes, transmettre des architectures de pensée performantes."
-            </p>
-          </div>
-        </div>
+  <div className="max-w-6xl mx-auto relative z-10 w-full">
 
-           {/* --- ARCHITECTURE TIMELINE VERTIQUALE ADAPTATIVE --- */}
-<div className="relative w-full z-10 max-w-7xl mx-auto px-4">
-  <motion.div 
-    className="relative w-full py-12"
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true, amount: 0.05 }}
-    variants={containerVariants}
-  >
-    {/* Ligne verticale structurelle stricte (Carrée) */}
-    {/* Centrée sur desktop (md:left-1/2), collée à gauche sur mobile (left-6) */}
-    <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[1px] -translate-x-1/2 bg-white/10 z-0" />
+    {/* --- EN-TÊTE DE SECTION STYLE REGISTRE (COMPACT) --- */}
+    <div className="text-center px-5 md:px-0 mb-8 md:mb-12 max-w-3xl mx-auto">
+      <span className="text-[#FF6B35] font-mono font-bold uppercase tracking-[0.4em] text-[10px] mb-2.5 block">
+        // PARCOURS_&_LEADERSHIP
+      </span>
+      <h2
+        className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-3 uppercase tracking-tight leading-none"
+        style={{ fontFamily: "'Antonio', sans-serif" }}
+      >
+        TRAJEC<span className="text-[#FF6B35] italic">TOIRE</span>
+      </h2>
+      <div className="max-w-2xl mx-auto">
+        <p className="text-sm sm:text-base md:text-lg text-slate-300 font-light leading-relaxed italic">
+          &quot;Bâtir des systèmes technologiques robustes, transmettre des architectures de pensée performantes.&quot;
+        </p>
+      </div>
+    </div>
 
-    <div className="space-y-12 md:space-y-16 w-full relative z-10">
-      {experiences.map((exp, idx) => (
-        <motion.div 
-          key={idx} 
-          variants={itemVariants}
-          className="relative flex flex-col md:flex-row items-start md:items-center justify-start md:justify-between md:odd:flex-row-reverse group w-full pl-16 md:pl-0"
-        >
-          {/* Point d'ancrage / Icône brute style registre de log */}
-          {/* Aligné sur la ligne verticale : à gauche sur mobile, centré sur desktop */}
-          <div 
-            className="flex items-center justify-center w-10 h-10 border bg-[#0A1622] text-slate-400 border-white/10 shrink-0 absolute left-1 md:left-1/2 top-2 md:top-auto md:-translate-x-1/2 z-20 transition-all duration-300 group-hover:text-[#FF6B35] group-hover:border-[#FF6B35]/40 group-hover:scale-110 rounded-none shadow-2xl"
-          >
-            {roleIcon(exp.type || exp.category)}
-          </div>
+    {/* --- ARCHITECTURE TIMELINE ADAPTATIVE (PLEIN ÉCRAN & COLLÉE SUR MOBILE) --- */}
+    <div className="relative w-full z-10 px-0">
+      <motion.div
+        className="relative w-full py-0 md:py-4"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.05 }}
+        variants={containerVariants}
+      >
+        {/* Ligne verticale centrale (Visible uniquement sur Desktop) */}
+        <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[1px] -translate-x-1/2 bg-white/10 z-0" />
 
-          {/* Panneau de contenu orthogonal (Zéro Radius) */}
-          {/* Occupe 100% sur mobile et 44% sur desktop */}
-          <div className="w-full md:w-[44%] p-8 border border-white/10 bg-white/[0.02] backdrop-blur-xl transition-all duration-300 hover:border-[#FF6B35]/40 flex flex-col justify-between rounded-none shadow-2xl relative overflow-hidden h-auto">
-            {/* Glow discret au survol */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B35]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+        <div className="space-y-0 md:space-y-8 w-full relative z-10 border-t md:border-t-0 border-white/10 divide-y md:divide-y-0 divide-white/10">
+          {experiences.map((exp, idx) => (
+            <motion.div
+              key={idx}
+              variants={itemVariants}
+              className="relative flex flex-col md:flex-row items-stretch md:items-center justify-start md:justify-between md:odd:flex-row-reverse group w-full"
+            >
+              {/* Point d'ancrage central (Desktop uniquement) */}
+              <div
+                className="hidden md:flex items-center justify-center w-9 h-9 border bg-[#0A1622] text-slate-400 border-white/15 shrink-0 absolute left-1/2 -translate-x-1/2 z-20 transition-all duration-300 group-hover:text-[#FF6B35] group-hover:border-[#FF6B35]/50 group-hover:scale-110 rounded-none shadow-2xl"
+              >
+                {roleIcon(exp.type || exp.category)}
+              </div>
 
-            <div className="relative z-10">
-              <div className="flex flex-col mb-6">
-                <span className="font-mono font-bold text-[10px] uppercase tracking-[0.3em] text-[#FF6B35] mb-2">
-                  &gt;_ {exp.year}
-                </span>
-                <h3 className="text-xl font-bold uppercase tracking-wider text-white mb-2 leading-tight">
-                  {exp.role}
-                </h3>
-                <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500">
-                  <FaBuilding className="text-[#FF6B35]" />
-                  <span className="truncate">{exp.company}</span>
+              {/* Panneau de contenu orthogonal (100% plein écran mobile, 46% desktop) */}
+              <div className="w-full md:w-[46%] p-5 sm:p-6 border-x-0 md:border border-white/10 bg-white/[0.02] backdrop-blur-xl transition-colors duration-300 hover:bg-white/[0.04] hover:border-[#FF6B35]/40 flex flex-col justify-between rounded-none shadow-2xl relative overflow-hidden">
+                {/* Glow discret et barre orange au survol */}
+                <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B35]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#FF6B35] group-hover:w-full transition-all duration-500" />
+
+                <div className="relative z-10">
+                  {/* En-tête de carte avec icône intégrée sur mobile */}
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <div className="min-w-0">
+                      <span className="font-mono font-bold text-[10px] uppercase tracking-[0.25em] text-[#FF6B35] mb-1 block">
+                        &gt;_ {exp.year}
+                      </span>
+                      <h3 className="text-base sm:text-lg font-bold uppercase tracking-wider text-white mb-1 leading-tight">
+                        {exp.role}
+                      </h3>
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">
+                        <FaBuilding className="text-[#FF6B35] shrink-0" />
+                        <span className="truncate">{exp.company}</span>
+                      </div>
+                    </div>
+
+                    {/* Icône affichée dans le coin supérieur droit sur mobile */}
+                    <div className="md:hidden flex items-center justify-center w-8 h-8 border border-white/10 bg-white/5 text-[#FF6B35] text-sm shrink-0">
+                      {roleIcon(exp.type || exp.category)}
+                    </div>
+                  </div>
+
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-normal mb-4 group-hover:text-slate-300 transition-colors">
+                    {exp.description}
+                  </p>
+                </div>
+
+                {/* Badges de technologies au format micro-log */}
+                <div className="flex flex-wrap gap-1.5 font-mono text-[9px] relative z-10 mt-auto pt-3 border-t border-white/5">
+                  <span className="px-2 py-0.5 border border-[#FF6B35]/30 text-white bg-[#FF6B35] uppercase tracking-widest font-black rounded-none whitespace-nowrap">
+                    {exp.type || 'FULL-TIME'}
+                  </span>
+                  {exp.tags?.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2 py-0.5 border border-white/10 text-slate-300 bg-white/5 uppercase tracking-wider rounded-none whitespace-nowrap"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
-              
-              <p className="text-slate-400 text-sm leading-relaxed font-medium mb-6n">
-                {exp.description}
-              </p>
-            </div>
 
-            {/* Badges de technologies au format micro-log - Carrés */}
-            <div className="flex flex-wrap gap-2 font-mono text-[9px] relative z-10 mt-auto">
-              <span className="px-2.5 py-1 border border-[#FF6B35]/30 text-white bg-[#FF6B35] uppercase tracking-widest font-black rounded-none whitespace-nowrap">
-                {exp.type || 'FULL-TIME'}
-              </span>
-              {exp.tags?.map((tag) => (
-                <span key={tag} className="px-2.5 py-1 border border-white/10 text-slate-300 bg-white/5 uppercase tracking-wider rounded-none whitespace-nowrap">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Espaceur invisible pour maintenir l'équilibre de la structure flex-row-reverse sur desktop */}
-          <div className="hidden md:block w-[44%]" />
-
-        </motion.div>
-      ))}
-    </div>
-  </motion.div>
-</div>
-
-
-        {/* --- REGISTRE DE VÉRIFICATION FINAL STYLE TERMINAL --- */}
-        <div className="mt-28 p-10 border border-white/10 bg-white/[0.01] rounded-none shadow-2xl relative">
-           {/* Décoration d'angle technique */}
-          <div className="absolute top-0 left-0 w-4 h-4 border-t border-l border-[#FF6B35]" />
-          <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-[#FF6B35]" />
-          
-          <h4 className="text-[11px] font-mono font-bold uppercase tracking-[0.4em] text-slate-500 mb-6">
-            // [ ACADEMIC_&_PROFESSIONAL_STANDARDS ]
-          </h4>
-          
-          <div className="flex flex-wrap justify-center gap-12 font-mono text-[10px] font-black uppercase tracking-[0.3em] text-white">
-            <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-[#FF6B35] rounded-none animate-pulse"></span>
-              AWS ARCHITECT
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-[#FF6B35] rounded-none animate-pulse"></span>
-              SCRUM MASTER
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-[#FF6B35] rounded-none animate-pulse"></span>
-              E-COACH CERTIFIED
-            </span>
-          </div>
+              {/* Espaceur invisible desktop */}
+              <div className="hidden md:block w-[46%]" />
+            </motion.div>
+          ))}
         </div>
+      </motion.div>
+    </div>
 
+    {/* --- REGISTRE DE VÉRIFICATION FINAL STYLE TERMINAL (COMPACT & COLLÉ MOBILE) --- */}
+    <div className="mt-0 md:mt-12 p-5 sm:p-6 border-y border-x-0 md:border border-white/10 bg-white/[0.015] rounded-none shadow-2xl relative text-center">
+      {/* Décoration d'angle technique */}
+      <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#FF6B35]" />
+      <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#FF6B35]" />
+
+      <h4 className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-slate-500 mb-4">
+        // [ ACADEMIC_&_PROFESSIONAL_STANDARDS ]
+      </h4>
+
+      <div className="flex flex-wrap justify-center gap-4 sm:gap-8 font-mono text-[10px] font-black uppercase tracking-[0.2em] text-white">
+        <span className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 bg-[#FF6B35] rounded-none animate-pulse" />
+          AWS ARCHITECT
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 bg-[#FF6B35] rounded-none animate-pulse" />
+          SCRUM MASTER
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 bg-[#FF6B35] rounded-none animate-pulse" />
+          CYBERSECURITY &amp; CLOUD
+        </span>
       </div>
-    </section>
+    </div>
+
+  </div>
+</section>
   );
 }

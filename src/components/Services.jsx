@@ -225,85 +225,90 @@ export default function Services() {
         }} 
       />
 
-      <div className="max-w-7xl mx-auto relative z-10 w-full">
-        
-        {/* --- EN-TÊTE DE SECTION --- */}
-        <div className="text-center mb-16 max-w-4xl mx-auto">
-          <span className="text-[#FF6B35] font-mono font-bold uppercase tracking-[0.4em] text-[11px] mb-4 block">
-            // SOLUTIONS_360_CATALOGUE
-          </span>
-          <h2 
-            className="text-4xl md:text-6xl font-black text-white mb-6 uppercase tracking-tight leading-none"
-            style={{ fontFamily: "'Antonio', sans-serif" }}
-          >
-            CATALOGUE DES <span className="text-[#FF6B35] italic">PRESTATIONS</span>
-          </h2>
-          <p className="text-lg md:text-xl text-slate-300 font-light leading-relaxed max-w-2xl mx-auto">
-            Des prestations d'ingénierie et d'accompagnement pensées pour transformer un besoin critique en résultat visible, rapide et souverain.
-          </p>
-        </div>
+      <div className="max-w-6xl mx-auto relative z-10 w-full">
 
-        {/* --- FILTRES CATÉGORIES (puces + icônes, scroll tactile sans barre) --- */}
-        <div className="flex justify-center mb-16">
-          <div
-            role="tablist"
-            aria-label="Catégories de services"
-            className="inline-flex flex-nowrap items-center gap-2 sm:gap-2.5 max-w-full overflow-x-auto overscroll-x-contain px-1 py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-x"
-          >
-            {categories.map((cat) => {
-              const isSelected = activeFilter === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveFilter(cat.id)}
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-full px-5 sm:px-6 py-2.5 font-mono font-bold uppercase text-[10px] sm:text-[11px] tracking-widest border transition-all duration-300 ${
-                    isSelected
-                      ? 'bg-[#0f3d2e] text-emerald-100 border-emerald-500/40 shadow-[0_0_0_1px_rgba(16,185,129,0.15)]'
-                      : 'bg-[#141a22] border-white/10 text-slate-400 hover:border-white/25 hover:text-slate-200'
-                  }`}
-                >
-                  <span className={isSelected ? 'text-emerald-200' : 'text-slate-500'}>
-                    {cat.icon}
-                  </span>
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+  {/* --- EN-TÊTE DE SECTION (COMPACT) --- */}
+  <div className="text-center px-5 md:px-0 mb-6 md:mb-8 max-w-3xl mx-auto">
+    <span className="text-[#FF6B35] font-mono font-bold uppercase tracking-[0.4em] text-[10px] mb-2.5 block">
+      // SOLUTIONS_360_CATALOGUE
+    </span>
+    <h2
+      className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-3 uppercase tracking-tight leading-none"
+      style={{ fontFamily: "'Antonio', sans-serif" }}
+    >
+      CATALOGUE DES <span className="text-[#FF6B35] italic">PRESTATIONS</span>
+    </h2>
+    <p className="text-sm sm:text-base md:text-lg text-slate-300 font-light leading-relaxed max-w-2xl mx-auto">
+      Des prestations d&apos;ingénierie et d&apos;accompagnement pensées pour transformer un besoin critique en résultat visible, rapide et souverain.
+    </p>
+  </div>
 
-              {/* --- GRILLE DE COMPOSANTS RESPONSIVE --- */}
+  {/* --- FILTRES CATÉGORIES (ONGLETS ARCHITECTURAUX COLLÉS & SCROLL TACTILE) --- */}
+  <div className="flex justify-center mb-6 md:mb-8 px-0 md:px-0">
+    <div
+      role="tablist"
+      aria-label="Catégories de services"
+      className="inline-flex flex-nowrap items-center gap-0 w-full md:w-auto max-w-full overflow-x-auto overscroll-x-contain border-y md:border border-white/10 divide-x divide-white/10 bg-white/[0.02] backdrop-blur-xl [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-x"
+    >
+      {categories.map((cat) => {
+        const isSelected = activeFilter === cat.id;
+        return (
+          <button
+            key={cat.id}
+            type="button"
+            role="tab"
+            aria-selected={isSelected}
+            onClick={() => setActiveFilter(cat.id)}
+            className={`relative shrink-0 whitespace-nowrap flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 font-mono font-bold uppercase text-[10px] tracking-widest transition-all duration-300 ${
+              isSelected
+                ? 'bg-[#FF6B35]/15 text-white'
+                : 'bg-transparent text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'
+            }`}
+          >
+            {/* Ligne active orange en bas de l'onglet sélectionné */}
+            {isSelected && (
+              <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF6B35]" />
+            )}
+            <span className={isSelected ? 'text-[#FF6B35]' : 'text-slate-500'}>
+              {cat.icon}
+            </span>
+            {cat.label}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+            {/* --- GRILLE DE COMPOSANTS RESPONSIVE (COLLÉE & PLEIN ÉCRAN MOBILE) --- */}
 <div className="relative w-full z-10">
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 px-1 w-full">
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 mt-8 px-0 w-full border-t border-l-0 md:border-l border-white/10 bg-white/[0.02] backdrop-blur-xl shadow-2xl">
     {filteredServices.map((service, idx) => (
       <motion.div
         key={idx}
         initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        whileHover={{ y: -6 }}
-        whileTap={{ scale: 0.99 }}
-        className="group relative p-8 border border-white/10 bg-white/[0.02] backdrop-blur-xl transition-all duration-300 hover:border-[#FF6B35]/40 flex flex-col justify-between min-h-[520px] w-full rounded-none shadow-2xl"
+        whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.04)' }}
+        whileTap={{ scale: 0.995 }}
+        className="group relative p-5 sm:p-6 border-b border-r-0 md:border-r border-white/10 transition-colors duration-300 flex flex-col justify-between min-h-[400px] w-full rounded-none overflow-hidden"
       >
-        {/* Lueur angulaire au survol */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-[#FF6B35]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-none" />
+        {/* Lueur angulaire et ligne orange au survol */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#FF6B35]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#FF6B35] group-hover:w-full transition-all duration-500" />
 
         <div className="relative flex flex-col h-full justify-between z-10">
           <div>
             {/* En-tête de carte : Icône brute & Étiquettes de catégorie */}
-            <div className="flex items-start justify-between mb-6">
-              <div className="text-3xl text-slate-400 transition-colors duration-300 group-hover:text-[#FF6B35] group-hover:scale-105">
+            <div className="flex items-start justify-between mb-4">
+              <div className="text-2xl text-slate-400 transition-all duration-300 group-hover:text-[#FF6B35] group-hover:scale-110">
                 {service.icon}
               </div>
-              <div className="flex flex-col items-end gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider">
-                <span className="px-2.5 py-0.5 border border-white/10 text-[#FF6B35] bg-[#FF6B35]/5 rounded-none">
+              <div className="flex flex-col items-end gap-1 font-mono text-[9px] font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 border border-white/10 text-[#FF6B35] bg-[#FF6B35]/5 rounded-none">
                   // {service.category === 'impact' ? 'éveil_&_impact' : 'ingénierie_tech'}
                 </span>
                 {service.badge && (
-                  <span className="px-2.5 py-0.5 border border-[#FF6B35]/30 text-white bg-[#FF6B35] rounded-none text-[9px] tracking-widest font-black">
+                  <span className="px-2 py-0.5 border border-[#FF6B35]/30 text-white bg-[#FF6B35] rounded-none text-[8px] tracking-widest font-black">
                     {service.badge}
                   </span>
                 )}
@@ -311,65 +316,67 @@ export default function Services() {
             </div>
 
             {/* Titre & Description de la prestation */}
-            <h3 className="text-xl font-bold uppercase tracking-wider text-white mb-3">
+            <h3 className="text-base sm:text-lg font-bold uppercase tracking-wider text-white mb-2 group-hover:tracking-[0.06em] transition-all duration-300">
               {service.title}
             </h3>
-            <p className="text-slate-400 text-sm leading-relaxed font-medium tracking-wide mb-6">
+            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-normal mb-4 group-hover:text-slate-300 transition-colors">
               {service.description}
             </p>
 
-            {/* Fiche d'estimation Métrique (Budget & Délais) - Carrée Style Inspecteur */}
-            <div className="grid grid-cols-2 gap-4 mb-6 font-mono text-xs">
+            {/* Fiche d'estimation Métrique (Budget & Délais) - Collée Style Inspecteur */}
+            <div className="grid grid-cols-2 gap-0 mb-4 font-mono text-xs border border-white/10 divide-x divide-white/10 bg-white/[0.015]">
               {/* BLOC BUDGET */}
-              <div className="p-3 border border-white/10 bg-white/[0.01] rounded-none">
-                <div className="mb-1 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-slate-500">
+              <div className="p-2.5">
+                <div className="mb-0.5 flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider text-slate-500">
                   <FaDollarSign className="text-[#FF6B35]" /> BUDGET
                 </div>
-                <p className="font-bold text-white text-sm tracking-wide">
+                <p className="font-bold text-white text-xs sm:text-sm tracking-wide">
                   {service.price}
                 </p>
               </div>
 
               {/* BLOC DÉLAIS */}
-              <div className="p-3 border border-white/10 bg-white/[0.01] rounded-none">
-                <div className="mb-1 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-slate-500">
+              <div className="p-2.5">
+                <div className="mb-0.5 flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider text-slate-500">
                   <FaCalendarAlt className="text-[#FF6B35]" /> DÉLAIS
                 </div>
-                <p className="font-bold text-white text-sm tracking-wide">
+                <p className="font-bold text-white text-xs sm:text-sm tracking-wide">
                   {service.duration}
                 </p>
               </div>
             </div>
 
-            {/* Liste des livrables inclus (Benefits) - Vectoriel Brut */}
-            <ul className="space-y-3 mb-8">
+            {/* Liste des livrables inclus (Benefits) - Compacte */}
+            <ul className="space-y-2 mb-5">
               {service.benefits.map((benefit, i) => (
-                <li 
-                  key={i} 
-                  className="flex items-start gap-3 text-[11px] uppercase tracking-wider text-slate-400 font-mono font-bold"
+                <li
+                  key={i}
+                  className="flex items-start gap-2.5 text-[10px] uppercase tracking-wider text-slate-400 font-mono font-bold"
                 >
-                  <div className="flex-shrink-0 w-4 h-4 bg-[#FF6B35]/10 flex items-center justify-center text-[9px] text-[#FF6B35] rounded-none mt-0.5">
+                  <div className="flex-shrink-0 w-3.5 h-3.5 bg-[#FF6B35]/10 border border-[#FF6B35]/20 flex items-center justify-center text-[8px] text-[#FF6B35] rounded-none mt-0.5">
                     <FaCheck />
                   </div>
-                  <span className="leading-tight">{benefit}</span>
+                  <span className="leading-snug">{benefit}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Actions de pied de carte intégrées (Devis + WhatsApp) */}
-          <div className="pt-5 border-t border-white/5 flex flex-col gap-3">
-            <div className="flex justify-between items-center text-slate-500 font-mono text-[10px] tracking-widest uppercase mb-1">
-              <span className="flex items-center gap-1.5"><FaRocket /> [scope: active]</span>
+          <div className="pt-4 border-t border-white/5 flex flex-col gap-2.5">
+            <div className="flex justify-between items-center text-slate-500 font-mono text-[9px] tracking-widest uppercase">
+              <span className="flex items-center gap-1.5">
+                <FaRocket className="text-[#FF6B35]" /> [scope: active]
+              </span>
               <span>ID_0{idx + 1}</span>
             </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {/* BOUTON DEVIS STANDARD */}
               <button
                 type="button"
                 onClick={() => openQuoteModal(service)}
-                className="w-full py-3 bg-white text-black font-black uppercase text-[10px] tracking-widest hover:bg-[#FF6B35] hover:text-white transition-all duration-300 rounded-none"
+                className="w-full py-2.5 px-3 bg-white text-black font-black uppercase text-[10px] tracking-widest hover:bg-[#FF6B35] hover:text-white transition-all duration-300 rounded-none"
               >
                 Dossier Devis
               </button>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FaBars, FaTimes, FaEnvelope, FaSignInAlt, FaSignOutAlt, 
@@ -126,8 +127,8 @@ const agencyLinks = [
       label: 'Découvrir',
       items: [
         { href: '/about', label: 'Ma vision', icon: <FaUser /> },
-        { href: '/work', label: 'Coaching', icon: <FaUser /> },
-        { href: '/gallery', label: 'Galerie', icon: <FaImages /> },
+        // { href: '/work', label: 'Coaching', icon: <FaUser /> },
+        // { href: '/gallery', label: 'Galerie', icon: <FaImages /> },
         // { href: '/blog', label: 'Blog', icon: <FaCode /> },
         { href: '/offers', label: 'Offres', icon: <FaBriefcase /> },
         { href: '/skills', label: 'Techniques', icon: <FaCode /> },
@@ -412,111 +413,121 @@ const agencyLinks = [
         )}
       </AnimatePresence>
 
-            {/* --- NOUVELLE MODALE AGENCE (RESPONSIVE DESKTOP & MOBILE) --- */}
-      <AnimatePresence>
-        {isAgencyModalOpen && (
-          <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-6">
-            {/* Backdrop sombre avec flou */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsAgencyModalOpen(false)}
-              className="fixed inset-0 bg-black/80 backdrop-blur-sm"
-            />
+                  {/* --- NOUVELLE MODALE AGENCE PLEIN ÉCRAN (AU-DESSUS DE LA NAVBAR VIA PORTAL) --- */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {isAgencyModalOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 14 }}
+                transition={{ duration: 0.22 }}
+                className="fixed inset-0 z-[99999] flex flex-col w-screen h-[100dvh] bg-[#0A1622] overflow-hidden"
+                role="dialog"
+                aria-modal="true"
+              >
+                {/* Ligne d'accentuation supérieure */}
+                <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#FF6B35] to-transparent shrink-0" />
 
-            {/* Contenu de la modale */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.2 }}
-              className="relative w-full max-w-2xl bg-[#0A1622] border border-white/15 shadow-2xl z-10 overflow-hidden"
-            >
-              {/* Header de la modale */}
-              <div className="flex items-center justify-between px-6 py-4 bg-[#0E243A] border-b border-white/10">
-                <div className="flex items-center gap-3">
-                  <span className="w-2 h-2 bg-[#FF6B35] animate-pulse" />
-                  <span className="font-mono text-[10px] sm:text-xs font-black tracking-[0.25em] text-white uppercase">
-                    SYS_REDIRECT // PORTAIL_AGENCE
-                  </span>
+                {/* Header de la modale fixe */}
+                <div className="bg-[#0E243A] border-b border-white/10 shrink-0">
+                  <div className="max-w-4xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-2 h-2 bg-[#FF6B35] animate-pulse shrink-0" />
+                      <span className="font-mono text-[10px] sm:text-xs font-black tracking-[0.2em] text-white uppercase truncate">
+                        SYS_REDIRECT // PORTAIL_AGENCE
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsAgencyModalOpen(false)}
+                      className="w-9 h-9 border border-white/20 bg-white/10 flex items-center justify-center text-white hover:bg-[#FF6B35] hover:border-[#FF6B35] transition-colors cursor-pointer shrink-0"
+                      aria-label="Fermer la fenêtre"
+                    >
+                      <FaTimes className="text-sm" />
+                    </button>
+                  </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setIsAgencyModalOpen(false)}
-                  className="w-8 h-8 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#FF6B35] hover:border-[#FF6B35] transition-colors"
-                  aria-label="Fermer la fenêtre"
-                >
-                  <FaTimes />
-                </button>
-              </div>
 
-              {/* Corps de la modale - Grille des liens */}
-              <div className="p-6 sm:p-8 space-y-6">
-                <p className="font-mono text-xs text-slate-400">
-                  &gt; Sélectionnez un module de redirection vers les services de l'agence :
-                </p>
+                {/* Corps de la modale - Grille architecturale collée */}
+                <div className="flex-1 overflow-y-auto overscroll-contain">
+                  <div className="max-w-4xl mx-auto px-0 sm:px-6 py-5 sm:py-8 space-y-5">
+                    <p className="px-5 sm:px-0 font-mono text-xs text-slate-400">
+                      &gt; Sélectionnez un module de redirection vers les services de l&apos;agence :
+                    </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {agencyLinks.map((item) => {
-                    const CardContent = (
-                      <div className="group h-full flex flex-col justify-between p-5 border border-white/10 bg-white/[0.02] hover:bg-[#0E243A]/60 hover:border-[#FF6B35] transition-all duration-300">
-                        <div>
-                          <div className="flex items-center justify-between mb-3">
-                            <span className="font-mono text-[10px] font-bold text-[#FF6B35] tracking-widest">
-                              [{item.code}]
-                            </span>
-                            <span className="font-mono text-[10px] text-slate-500 group-hover:text-white group-hover:translate-x-1 transition-all">
-                              {item.isExternal ? 'EXT ↗' : 'EXEC →'}
-                            </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border-t border-l-0 sm:border-l border-white/10 bg-white/[0.02] backdrop-blur-xl shadow-2xl">
+                      {agencyLinks.map((item) => {
+                        const CardContent = (
+                          <div className="group relative h-full flex flex-col justify-between p-5 sm:p-6 border-b border-r-0 sm:border-r border-white/10 hover:bg-white/[0.04] transition-colors duration-300 overflow-hidden">
+                            {/* Lueur et barre orange au survol */}
+                            <div className="absolute inset-0 bg-gradient-to-tr from-[#FF6B35]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                            <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#FF6B35] group-hover:w-full transition-all duration-500" />
+
+                            <div className="relative z-10">
+                              <div className="flex items-center justify-between mb-3">
+                                <span className="font-mono text-[10px] font-bold text-[#FF6B35] tracking-widest">
+                                  [{item.code}]
+                                </span>
+                                <span className="font-mono text-[10px] text-slate-500 group-hover:text-white group-hover:translate-x-1 transition-all">
+                                  {item.isExternal ? 'EXT ↗' : 'EXEC →'}
+                                </span>
+                              </div>
+                              <h3 className="font-bold text-white text-sm sm:text-base uppercase tracking-wider mb-1.5 group-hover:text-[#FF6B35] transition-colors">
+                                {item.label}
+                              </h3>
+                              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors">
+                                {item.desc}
+                              </p>
+                            </div>
                           </div>
-                          <h3 className="font-bold text-white text-sm uppercase tracking-wider mb-1.5 group-hover:text-[#FF6B35] transition-colors">
-                            {item.label}
-                          </h3>
-                          <p className="text-xs text-slate-400 leading-relaxed">
-                            {item.desc}
-                          </p>
-                        </div>
-                      </div>
-                    );
+                        );
 
-                    return item.isExternal ? (
-                      <a
-                        key={item.code}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setIsAgencyModalOpen(false)}
-                        className="block focus:outline-none"
-                      >
-                        {CardContent}
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.code}
-                        to={item.href}
-                        onClick={(e) => {
-                          setIsAgencyModalOpen(false);
-                          if (handleNavClick) handleNavClick(item.href, e);
-                        }}
-                        className="block focus:outline-none"
-                      >
-                        {CardContent}
-                      </Link>
-                    );
-                  })}
+                        return item.isExternal ? (
+                          <a
+                            key={item.code}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setIsAgencyModalOpen(false)}
+                            className="block focus:outline-none"
+                          >
+                            {CardContent}
+                          </a>
+                        ) : (
+                          <Link
+                            key={item.code}
+                            to={item.href}
+                            onClick={(e) => {
+                              setIsAgencyModalOpen(false);
+                              if (handleNavClick) handleNavClick(item.href, e);
+                            }}
+                            className="block focus:outline-none"
+                          >
+                            {CardContent}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              {/* Footer de la modale */}
-              <div className="px-6 py-3 bg-black/40 border-t border-white/5 flex justify-between items-center font-mono text-[9px] text-slate-500 uppercase tracking-widest">
-                <span>STATUS: READY</span>
-                <span>ESC POUR FERMER</span>
-              </div>
-            </motion.div>
-          </div>
+                {/* Footer de la modale fixe en bas */}
+                <div className="bg-[#071019] border-t border-white/10 shrink-0">
+                  <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center font-mono text-[9px] text-slate-500 uppercase tracking-widest">
+                    <span className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-emerald-500 animate-pulse" />
+                      STATUS: READY
+                    </span>
+                    <span>ESC POUR FERMER</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </nav>
   );
 }
