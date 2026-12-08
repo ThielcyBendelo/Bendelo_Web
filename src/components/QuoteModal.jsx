@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
 import {
   FaUser, FaEnvelope, FaPhoneAlt, FaBuilding, FaBriefcase,
   FaIndustry, FaGlobe, FaCogs, FaDollarSign, FaClock,
@@ -199,20 +200,23 @@ const QuoteModal = ({ isOpen, onClose, defaultService }) => {
   const fieldClass = (name) =>
     `${inputBase} ${errors[name] ? inputErr : inputOk}`;
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          onClick={handleOverlayClick}
-          aria-modal="true"
-          role="dialog"
-          aria-labelledby="quote-modal-title"
-        >
+   return (
+    <>
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                className="fixed inset-0 z-[99999] flex flex-col w-screen h-[100dvh] bg-[#0A1622]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={handleOverlayClick}
+                aria-modal="true"
+                role="dialog"
+                aria-labelledby="quote-modal-title"
+              >
           {/* Backdrop */}
           <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
 
@@ -576,12 +580,16 @@ const QuoteModal = ({ isOpen, onClose, defaultService }) => {
                   </button>
                 </div>
               </div>
-            )}
-          </motion.div>
+                    )}
         </motion.div>
-      )}
-    </AnimatePresence>
+      </motion.div>
+    )}
+  </AnimatePresence>,
+  document.body
+)}
+    </>
   );
 };
 
 export default QuoteModal;
+

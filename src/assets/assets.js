@@ -14,6 +14,9 @@ export const projets6 = '/images/projets5.jpeg';
 export const projets2 = '/images/projets6.jpeg';
 export const projets8 = '/images/projets2.jpeg';
 export const projets7 = '/images/projets7.jpeg';
+export const projets9 = '/images/projets9.jpeg';
+export const projets10 = '/images/projets10.jpeg';
+export const projets11 = '/images/projets11.jpeg';
 
 export const predictiveMaintenance = '/images/predictive-maintenance.png';
 export const profileImage = '/images/profile.jpg';
@@ -184,18 +187,69 @@ export const projects = [
   {
     titre: 'Écosystème Numérique d’Assurance (Diaspora RDC)',
     description:
-      'Architecture et développement d’une plateforme InsurTech permettant à la diaspora congolaise de souscrire et payer en ligne des assurances (santé, auto, voyage, scolaire) pour leurs proches et employés en RDC.',
+      'Architecture et développement d’une plateforme InsurTech permettant à la diaspora congolaise de souscrire et payer en ligne des assurances (santé, auto, voyage, scolaire, prévoyance Pro, habitation, entreprise) pour leurs proches et employés en RDC.',
     image: projets1, // Remplacez par votre import d'image dédié
     categorie: "web",
-    lienDemo: 'https://https://esnas-drc.vercel.app',
+    lienDemo: 'https://esnas-drc.vercel.app',
     lienGithub: 'https://github.com/ThielcyBendelo',
-    technologies: ['React', 'Python', 'Express', 'MySQL', 'SQL Server', 'Tailwind CSS, Framer Motion'],
+    technologies: ['React', 'Python', 'Express', 'MySQL', 'SQL Server', 'Tailwind CSS', 'Framer Motion'],
     fonctionnalites: [
       'Architecture microservices robuste (Frontend & Backend découplés)',
       'Gestion sécurisée des transactions et paiements internationaux',
       'Génération et envoi automatisé des attestations QR Code via WhatsApp',
       'Gestion des utilisateurs, bénéficiaires et polices d’assurance',
       'Espace support client intégré et interface 100 % responsive',
+    ],
+  },
+  {
+    titre: 'YaBiso – Portail & Marketplace des Fournisseurs Locaux (RDC)',
+    description:
+      'Conception et développement d’une plateforme Web et Mobile B2B/B2C connectant les producteurs, artisans et fournisseurs locaux de la République Démocratique du Congo aux acheteurs professionnels et particuliers.',
+    image: projets11, // Remplacez par votre import d'image dédié
+    categorie: "web",
+    lienDemo: 'https://yabiso-rdc.netlify.app', // Remplacez par votre URL de démo si disponible
+    lienGithub: 'https://github.com/ThielcyBendelo',
+    technologies: ['React', 'Vite', 'Python', 'Supabase', 'Docker', 'Tailwind CSS', 'Framer Motion'],
+    fonctionnalites: [
+      'Catalogue interactif multi-catégories avec recherche avancée par province',
+      'Espace vendeur dédié pour la gestion des stocks, tarifs et commandes',
+      'Système de vérification et certification des fournisseurs locaux',
+      'Passerelle de commande directe et intégration de messagerie instantanée',
+      'Architecture mobile-first optimisée pour les connexions à faible bande passante',
+    ],
+  },
+  {
+    titre: 'WIMO – Infrastructure Wi-Fi Haut Débit & Portail Captif (RDC)',
+    description:
+      'Architecture d’une plateforme Web et Mobile de gestion et déploiement de points d’accès Wi-Fi sécurisés à bord des transports publics, taxis, écoles, universités et institutions en RDC avec connexion instantanée par QR Code.',
+    image: projets10, // Remplacez par votre import d'image dédié
+    categorie: "web",
+    lienDemo: 'https://wimo-web.netlify.app', // Remplacez par votre URL de démo si disponible
+    lienGithub: 'https://github.com/ThielcyBendelo',
+    technologies: ['React', 'Node.js', 'Express', 'PostgreSQL', 'SQL Server', 'Docker', 'Redis', 'Supabase', 'Python', 'Tailwind CSS', 'Network Security', 'REST API'],
+    fonctionnalites: [
+      'Parcours d’authentification fluide par scan de QR Code et portail captif sécurisé',
+      'Gestion des pass d’accès (gratuit sponsorisé, forfaitaire ou institutionnel)',
+      'Tableau de bord de supervision en temps réel des bornes, débits et utilisateurs',
+      'Architecture réseau segmentée et sécurisation du trafic des usagers',
+      'Déploiement multi-sites (campus universitaires, flottes de transport, institutions)',
+    ],
+  },
+  {
+    titre: 'Tosunga Ye – Plateforme Solidaire & Financement Participatif (RDC)',
+    description:
+      'Développement d’une plateforme Web et Mobile officielle de solidarité permettant aux citoyens en détresse en RDC de publier des appels à l’aide vérifiés et de recevoir un soutien financier direct depuis le Congo et la diaspora.',
+    image: projets9, // Remplacez par votre import d'image dédié
+    categorie: "web",
+    lienDemo: 'https://tosungaye.netlify.app', // Remplacez par votre URL de démo si disponible
+    lienGithub: 'https://github.com/ThielcyBendelo',
+    technologies: ['React', 'Node.js', 'Express', 'Python', 'Supabase', 'Docker', 'Mobile Money API', 'Tailwind CSS'],
+    fonctionnalites: [
+      'Collecte de fonds instantanée via Mobile Money (M-Pesa, Airtel Money, Orange Money) et carte bancaire',
+      'Processus strict de vérification documentaire et médicale des dossiers publiés',
+      'Suivi transparent en temps réel des montants collectés et des décaissements',
+      'Espace dédié aux ONG partenaires et aux donateurs internationaux',
+      'Génération automatique de reçus de contribution et partage social optimisé',
     ],
   },
   {
